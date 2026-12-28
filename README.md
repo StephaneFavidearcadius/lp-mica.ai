@@ -78,3 +78,10 @@ La generation d'images IA etait indisponible (solde OpenCode vide), donc photos 
 - Realise : `column-gap` de 32 px sur la grille du header (20 px a 1280 px et moins) pour garantir un ecart minimal logo/nav et nav/actions ; `text-wrap: balance` sur le H1 hero et les titres de section ; espace insecable avant les "?" dans les textes FR (remplacement applique dans `setLang`) ; H1 mobile reduit a 36 px.
 - Fichiers : `src/styles/global.css`, `src/pages/index.astro` (script i18n uniquement).
 - Validations : `npm run build` OK ; iframe 1440 px en FR : ecart FAQ vers selecteur = 32 px, logo vers nav = 32 px ; iframe 390 px en FR : titre hero sur deux lignes equilibrees (dernier segment 205 px, plus de "?" orphelin), chips du hero 45 px au-dessus du bas de la banniere (aucun clipping), aucun debordement horizontal ; header mobile mesure a 360 px : bouton Essayer dans le conteneur, aucun debordement ; console sans erreur.
+
+### 28-12-2026 - Mise a jour Astro 5.18.2 vers 7.5.3
+
+- Objectif : passer le projet sur la derniere version stable d'Astro.
+- Realise : `npm install astro@latest` (package.json en ^7.5.3, package-lock regenere ; Node >=22.23.4 requis par Astro 7, environnement en Node 24). Dependances auditees : 189 packages, plus que 5 vulnerabilites (3 moderate, 2 high) contre 9 avant.
+- Fichiers : `package.json`, `package-lock.json`, `README.md` (aucun changement de code source necessaire).
+- Validations : `npm run build` OK sous Astro 7.5.3 ; apercu relance (HTTP 200) ; page rechargee dans le navigateur integre : FR persiste, tag footer present vers rylao.com, aucune erreur console.
