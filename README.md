@@ -1,4 +1,4 @@
-# Lp_Astro - Landing Mica (reproduction maquette)
+# lp-mica.ai - Landing Mica (reproduction maquette)
 
 Reproduction pixel-pres de la maquette `HaUZZdhbIAILkAe.jpg` (colonne gauche + colonne droite = une seule page longue) en Astro statique.
 
@@ -7,6 +7,9 @@ Reproduction pixel-pres de la maquette `HaUZZdhbIAILkAe.jpg` (colonne gauche + c
 - Page complete codee et verifiee visuellement dans le navigateur integre (desktop 912 px de viewport de test + iframe 390 px) : header, hero avec prompt glassmorphism sur photo de tulipes, Capabilities (3 cartes), How It Works (etapes + onglets + image), Community (6 cartes prompts), Pricing (Free $0 / Plus $20, bandeau tulipes sur Plus), FAQ accordéon, CTA sur banniere tulipes, footer.
 - Build Astro OK (`npm run build`), aucune erreur console.
 - Interactions fonctionnelles : accordéon FAQ (1 panneau ouvert a la fois, le 1er ouvert par defaut comme la maquette), onglets How It Works (etat actif), chips du hero qui remplissent le champ prompt, formulaire prompt en mode demo (preventDefault).
+- Bilingue FR/EN : selecteur FR/EN dans le header + bouton de langue dans le footer (a droite, libelle dynamique Francais/English). Le choix est persiste en localStorage (`mica-lang`), defaut = langue du navigateur. HTML servi en EN, dictionnaire FR dans le script inline de `index.astro`, elements marques `data-i18n` / `data-i18n-attr` (placeholder, aria-label, alt, titre de page inclus).
+- Footer : tag "Conçu par Stéphane Favide" lie a https://rylao.com/ (toujours en francais, signature), a cote du copyright et des credits photos.
+- Renommage : depot GitHub StephaneFavidearcadius/lp-mica.ai (remote local mis a jour), dossier local `Code_Projet\lp-mica.ai`, nom de package npm `lp-mica.ai`.
 
 ## Commandes
 
@@ -19,7 +22,7 @@ npm run preview  # apercu du build (port 4321)
 
 ## Architecture
 
-- `src/pages/index.astro` : page unique (frontmatter : donnees prompts/pricing/FAQ en tableaux, icones SVG en chaines rendues via `set:html`).
+- `src/pages/index.astro` : page unique (frontmatter : donnees prompts/pricing/FAQ en tableaux, icones SVG en chaines rendues via `set:html`). Script inline final : dictionnaire FR + bascule de langue (snapshot des textes EN d'origine au chargement, restauration au retour EN).
 - `src/styles/global.css` : design system complet (tokens : encre `#0b0b0c`, gris titres `#a6a6ab`, orange `#ff4b0a`, cartes `#f4f4f6`) + responsive 1024 / 860 / 560 px + `prefers-reduced-motion`.
 - `public/images/` : `hero-tulips.jpg`, `how-tulips.jpg`, `shard-a.jpg` (meme photo que how), `capability-chat.jpg`.
 - `public/favicon.svg` : eclaireur blanc sur fond noir arrondi.
@@ -49,3 +52,15 @@ La generation d'images IA etait indisponible (solde OpenCode vide), donc photos 
   - Les citations des 3 premieres cartes Community sont reconstituees (croppees dans la maquette) ; celles du bas sont transcrites de la maquette.
   - Le viewport du navigateur de test faisait 912 px : les rendus 1440 px (H1 62 px, titres 42 px) n'ont pas ete captures, seulement le code responsive est en place.
   - `npm install` a signale des scripts esbuild/sharp non approuves, mais le build passe sans touche.
+
+### 28-12-2026 - Bilingue FR/EN, tag footer et renommage lp-mica.ai
+
+- Objectif : choix de langue FR/EN, tag "Conçu par Stéphane Favide" vers rylao.com dans le footer, renommer le projet sur GitHub et le dossier local en `lp-mica.ai`.
+- Realise : i18n complete (header + footer switchers, `html lang` et titre de page dynamiques, persistance localStorage), tag footer lie, header responsive corrige pour les libelles FR longs (nav centrale masquee a 980 px et moins, boutons sans retour a la ligne). Depot GitHub renomme via API GitHub (credential Git Credential Manager, aucun token affiche) : StephaneFavidearcadius/lp-mica.ai, remote local mis a jour. Dossier local copie de `lp-Astro` vers `lp-mica.ai` (robocopy, historique Git et modifications inclus), session deplacee dans le nouveau dossier, `npm install` + build verifies sur place.
+- Fichiers : `src/pages/index.astro` (data-i18n + dictionnaire FR + selecteurs), `src/styles/global.css` (lang-switch, footer-tag, footer-lang, breakpoints header), `package.json` et `package-lock.json` (nom lp-mica.ai), `README.md`.
+- Validations : bascule FR puis retour EN restaures a l'identique (textes, placeholder, titre, aria-pressed), persistance apres reload, bouton footer FR/EN teste, lien tag verifie (href https://rylao.com/), captures FR hero + footer, console sans erreur, `npm run build` OK dans le nouveau dossier.
+- Prochaine etape : supprimer l'ancien dossier `Code_Projet\lp-Astro` des que VS Code et les terminaux ouverts dessus sont fermes (voir vigilance), puis relancer `npm run dev` depuis `lp-mica.ai`.
+- Points de vigilance :
+  - Le renommage direct du dossier `lp-Astro` etait bloque par des handles ouverts (VS Code, shells et bridges MCP du harness OpenCode avec cwd sur l'ancien dossier, serveur `astro dev` de l'utilisateur arretes pour liberer le verrou) : copie puis bascule de session utilisees a la place. L'ancien dossier peut encore contenir des fichiers ou des buffers non enregistres VS Code : ne le supprimer qu'apres verification.
+  - Le serveur `astro dev` qui tournait depuis `lp-Astro` a ete arrete pendant l'operation : relancer depuis `lp-mica.ai`.
+  - La cle de traduction du lien "Pricing" du footer partage celle de la nav (`nav.pricing` = Tarifs dans les deux cas).

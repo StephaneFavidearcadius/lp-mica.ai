@@ -97,15 +97,19 @@ const shards = [
       <div class="wrap header-inner">
         <a class="logo" href="#top" aria-label="Mica home"><span set:html={bolt} />mica.ai</a>
         <nav class="main-nav" aria-label="Primary">
-          <a href="#features">Features <span set:html={iconPlus} /></a>
-          <a href="#how">How It Works</a>
-          <a href="#community">Community <span set:html={iconPlus} /></a>
-          <a href="#pricing">Pricing</a>
+          <a href="#features"><span data-i18n="nav.features">Features</span> <span set:html={iconPlus} /></a>
+          <a href="#how"><span data-i18n="nav.how">How It Works</span></a>
+          <a href="#community"><span data-i18n="nav.community">Community</span> <span set:html={iconPlus} /></a>
+          <a href="#pricing"><span data-i18n="nav.pricing">Pricing</span></a>
           <a href="#faq">FAQ</a>
         </nav>
         <div class="header-actions">
-          <a class="btn-login" href="#pricing">Login</a>
-          <a class="btn-try" href="#pricing">Try Mica <span class="btn-arrow"><span set:html={arrowUR} /></span></a>
+          <div class="lang-switch" role="group" aria-label="Language / Langue">
+            <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+            <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          </div>
+          <a class="btn-login" href="#pricing"><span data-i18n="nav.login">Login</span></a>
+          <a class="btn-try" href="#pricing"><span data-i18n="common.try">Try Mica</span> <span class="btn-arrow"><span set:html={arrowUR} /></span></a>
         </div>
       </div>
     </header>
@@ -115,49 +119,46 @@ const shards = [
       <div class="hero">
         <span class="badge hero-badge">
           <span set:html={bolt} />
-          <span class="new-pill">New</span>
-          Your Multimodal AI
+          <span class="new-pill" data-i18n="hero.new">New</span>
+          <span data-i18n="hero.badge">Your Multimodal AI</span>
         </span>
         <h1>
-          What's on your mind?
-          <span class="line-strong">Make it with Mica.</span>
+          <span data-i18n="hero.title1">What's on your mind?</span>
+          <span class="line-strong" data-i18n="hero.title2">Make it with Mica.</span>
         </h1>
-        <p class="hero-sub">
-          Chat through an idea, turn it into an image, or talk it out.
-          Start anywhere and see where it takes you.
-        </p>
+        <p class="hero-sub" data-i18n="hero.sub">Chat through an idea, turn it into an image, or talk it out. Start anywhere and see where it takes you.</p>
 
         <div class="hero-media">
           <img
             src="/images/hero-tulips.jpg"
-            alt="Red tulips against a blue sky with soft clouds"
+            alt="Red tulips against a blue sky with soft clouds" data-i18n-attr="alt:hero.alt"
             width="768"
             height="1024"
           />
           <div class="halftone" aria-hidden="true"></div>
           <div class="hero-ui">
-            <form class="prompt-box" id="prompt-form" role="search" aria-label="Ask Mica">
+            <form class="prompt-box" id="prompt-form" role="search" aria-label="Ask Mica" data-i18n-attr="aria-label:hero.formAria">
               <div class="prompt-top">
-                <label class="visually-hidden" for="prompt-input">Ask Mica anything</label>
-                <input id="prompt-input" type="text" placeholder="Ask Mica anything..." autocomplete="off" />
-                <button class="prompt-plus" type="button" aria-label="Add to prompt"><span set:html={iconPlus} /></button>
+                <label class="visually-hidden" for="prompt-input" data-i18n="hero.inputLabel">Ask Mica anything</label>
+                <input id="prompt-input" type="text" placeholder="Ask Mica anything..." autocomplete="off" data-i18n-attr="placeholder:hero.placeholder" />
+                <button class="prompt-plus" type="button" aria-label="Add to prompt" data-i18n-attr="aria-label:hero.add"><span set:html={iconPlus} /></button>
               </div>
               <div class="prompt-bottom">
                 <div class="prompt-tools">
-                  <button class="tool-btn" type="button" aria-label="Attach a file"><span set:html={iconClip} /></button>
-                  <button class="tool-btn" type="button" aria-label="Chat mode"><span set:html={iconChat} /></button>
-                  <button class="tool-btn" type="button" aria-label="Image mode"><span set:html={iconImage} /></button>
-                  <button class="tool-btn" type="button" aria-label="Voice mode"><span set:html={iconMic} /></button>
+                  <button class="tool-btn" type="button" aria-label="Attach a file" data-i18n-attr="aria-label:hero.attach"><span set:html={iconClip} /></button>
+                  <button class="tool-btn" type="button" aria-label="Chat mode" data-i18n-attr="aria-label:hero.chatMode"><span set:html={iconChat} /></button>
+                  <button class="tool-btn" type="button" aria-label="Image mode" data-i18n-attr="aria-label:hero.imageMode"><span set:html={iconImage} /></button>
+                  <button class="tool-btn" type="button" aria-label="Voice mode" data-i18n-attr="aria-label:hero.voiceMode"><span set:html={iconMic} /></button>
                 </div>
                 <button class="btn-upload" type="submit">
-                  Upload <span class="btn-arrow"><span set:html={arrowUR} /></span>
+                  <span data-i18n="hero.upload">Upload</span> <span class="btn-arrow"><span set:html={arrowUR} /></span>
                 </button>
               </div>
             </form>
             <div class="hero-chips">
-              <button class="hero-chip" type="button" data-prompt="Draft an email"><span set:html={iconChat} /> Draft an email</button>
-              <button class="hero-chip" type="button" data-prompt="Make a moodboard"><span set:html={iconImage} /> Make a moodboard</button>
-              <button class="hero-chip" type="button" data-prompt="Practice an interview"><span set:html={iconMic} /> Practice an interview</button>
+              <button class="hero-chip" type="button" data-prompt="Draft an email"><span set:html={iconChat} /> <span data-i18n="hero.chip1">Draft an email</span></button>
+              <button class="hero-chip" type="button" data-prompt="Make a moodboard"><span set:html={iconImage} /> <span data-i18n="hero.chip2">Make a moodboard</span></button>
+              <button class="hero-chip" type="button" data-prompt="Practice an interview"><span set:html={iconMic} /> <span data-i18n="hero.chip3">Practice an interview</span></button>
             </div>
           </div>
         </div>
@@ -166,9 +167,9 @@ const shards = [
       <!-- Capabilities -->
       <section id="features" aria-labelledby="capabilities-title">
         <div class="section-head">
-          <span class="badge"><span set:html={bolt} /> Capabilities</span>
+          <span class="badge"><span set:html={bolt} /> <span data-i18n="badge.capabilities">Capabilities</span></span>
           <h2 class="section-title" id="capabilities-title">
-            Three ways to work<br />with <span class="strong">Mica</span>
+            <span data-i18n="cap.title1">Three ways to work</span><br /><span data-i18n="cap.with">with</span> <span class="strong">Mica</span>
           </h2>
         </div>
 
@@ -177,19 +178,19 @@ const shards = [
             <div class="cap-visual">
               <img src="/images/capability-chat.jpg" alt="Close-up of a red tulip" width="1920" height="1920" loading="lazy" />
               <div class="mini-chat" aria-hidden="true">
-                <span class="mini-tag">Help me plan a weekend in Lisbon</span>
+                <span class="mini-tag" data-i18n="mini.tag">Help me plan a weekend in Lisbon</span>
                 <div class="mini-card">
-                  <strong>A slow weekend in Lisbon</strong>
+                  <strong data-i18n="mini.title">A slow weekend in Lisbon</strong>
                   <div class="mini-line" style="width:92%"></div>
                   <div class="mini-line" style="width:78%"></div>
                   <div class="mini-line" style="width:56%"></div>
-                  <div class="mini-bar"><span>Ask Mica anything</span><span set:html={arrowUR} /></div>
+                  <div class="mini-bar"><span data-i18n="mini.bar">Ask Mica anything</span><span set:html={arrowUR} /></div>
                 </div>
               </div>
             </div>
             <div class="cap-body">
-              <h3>Chat &amp; Write</h3>
-              <p>Turn a messy thought into a clear answer, a first draft, or a plan you can act on.</p>
+              <h3 data-i18n="cap.chat.title">Chat &amp; Write</h3>
+              <p data-i18n="cap.chat.desc">Turn a messy thought into a clear answer, a first draft, or a plan you can act on.</p>
             </div>
           </article>
 
@@ -208,8 +209,8 @@ const shards = [
               </span>
             </div>
             <div class="cap-body">
-              <h3>Generate Images</h3>
-              <p>Describe a scene or a style. Then refine the colors, composition, or details.</p>
+              <h3 data-i18n="cap.gen.title">Generate Images</h3>
+              <p data-i18n="cap.gen.desc">Describe a scene or a style. Then refine the colors, composition, or details.</p>
             </div>
           </article>
 
@@ -245,12 +246,12 @@ const shards = [
               </div>
               <span class="voice-pill">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-                0:24 <span class="sep">/</span> Voice session
+                0:24 <span class="sep">/</span> <span data-i18n="cap.voice">Voice session</span>
               </span>
             </div>
             <div class="cap-body">
-              <h3>Talk It Through</h3>
-              <p>Think out loud, practice a conversation, or rehearse what you want to say.</p>
+              <h3 data-i18n="cap.talk.title">Talk It Through</h3>
+              <p data-i18n="cap.talk.desc">Think out loud, practice a conversation, or rehearse what you want to say.</p>
             </div>
           </article>
         </div>
@@ -259,41 +260,41 @@ const shards = [
       <!-- How it works -->
       <section id="how" aria-labelledby="how-title">
         <div class="section-head">
-          <span class="badge"><span set:html={bolt} /> How It Works</span>
+          <span class="badge"><span set:html={bolt} /> <span data-i18n="badge.how">How It Works</span></span>
           <h2 class="section-title" id="how-title">
-            One idea, from first<br />thought to <span class="strong">Final Pitch</span>
+            <span data-i18n="how.title1">One idea, from first</span><br /><span data-i18n="how.gray2">thought to</span> <span class="strong" data-i18n="how.strong">Final Pitch</span>
           </h2>
         </div>
 
         <div class="how-grid">
           <div class="step-list">
             <article class="step-card">
-              <span class="step-label"><span set:html={iconChat} /> Chat</span>
+              <span class="step-label"><span set:html={iconChat} /> <span data-i18n="how.chatLabel">Chat</span></span>
               <h3>Sunday Sprout</h3>
-              <p>A neighborhood plant pop-up with easy-care plants and handmade pots.</p>
+              <p data-i18n="how.step1.desc">A neighborhood plant pop-up with easy-care plants and handmade pots.</p>
             </article>
             <article class="step-card">
               <span class="step-label"><span set:html={iconImage} /> Image</span>
-              <h3>A visual for the invite</h3>
-              <p>A terracotta palette and a storefront full of greenery.</p>
+              <h3 data-i18n="how.step2.title">A visual for the invite</h3>
+              <p data-i18n="how.step2.desc">A terracotta palette and a storefront full of greenery.</p>
             </article>
             <article class="step-card">
-              <span class="step-label"><span set:html={iconMic} /> Voice</span>
-              <h3>Practice the pitch</h3>
-              <p>&ldquo;Come by Sunday for plants, pots, and a little advice on keeping them alive.&rdquo;</p>
+              <span class="step-label"><span set:html={iconMic} /> <span data-i18n="how.voiceLabel">Voice</span></span>
+              <h3 data-i18n="how.step3.title">Practice the pitch</h3>
+              <p data-i18n="how.step3.desc">&ldquo;Come by Sunday for plants, pots, and a little advice on keeping them alive.&rdquo;</p>
             </article>
           </div>
 
           <div>
             <div class="how-tabs" role="tablist" aria-label="How Mica works">
-              <button class="how-tab" role="tab" aria-selected="true" type="button">Start with a question</button>
-              <button class="how-tab" role="tab" aria-selected="false" type="button" tabindex="-1">Give it a look</button>
-              <button class="how-tab" role="tab" aria-selected="false" type="button" tabindex="-1">Say it out loud</button>
+              <button class="how-tab" role="tab" aria-selected="true" type="button" data-i18n="how.tab1">Start with a question</button>
+              <button class="how-tab" role="tab" aria-selected="false" type="button" tabindex="-1" data-i18n="how.tab2">Give it a look</button>
+              <button class="how-tab" role="tab" aria-selected="false" type="button" tabindex="-1" data-i18n="how.tab3">Say it out loud</button>
             </div>
             <div class="how-media">
               <img
                 src="/images/how-tulips.jpg"
-                alt="A red tulip seen from below against a blue sky, with a field of tulips at the horizon"
+                alt="A red tulip seen from below against a blue sky, with a field of tulips at the horizon" data-i18n-attr="alt:how.alt"
                 width="768"
                 height="1024"
                 loading="lazy"
@@ -307,19 +308,19 @@ const shards = [
       <!-- Community -->
       <section id="community" aria-labelledby="community-title">
         <div class="section-head">
-          <span class="badge"><span set:html={bolt} /> Community</span>
+          <span class="badge"><span set:html={bolt} /> <span data-i18n="badge.community">Community</span></span>
           <h2 class="section-title" id="community-title">
-            Ideas for your<br />first <span class="strong">Prompt</span>
+            <span data-i18n="com.title1">Ideas for your</span><br /><span data-i18n="com.gray2">first</span> <span class="strong">Prompt</span>
           </h2>
         </div>
 
         <div class="prompt-grid">
-          {prompts.map((p) => (
+          {prompts.map((p, i) => (
             <article class="prompt-card">
-              <span class="step-label"><span set:html={typeIcon(p.type)} /> {p.type}</span>
-              <h3>{p.title}</h3>
-              <p class="prompt-quote">{p.quote}</p>
-              <a class="prompt-cta" href="#top">Try this prompt <span set:html={arrowUR} /></a>
+              <span class="step-label"><span set:html={typeIcon(p.type)} /> <span data-i18n={`prompt.type.${i}`}>{p.type}</span></span>
+              <h3 data-i18n={`prompt.title.${i}`}>{p.title}</h3>
+              <p class="prompt-quote" data-i18n={`prompt.quote.${i}`}>{p.quote}</p>
+              <a class="prompt-cta" href="#top"><span data-i18n="common.tryPrompt">Try this prompt</span> <span set:html={arrowUR} /></a>
             </article>
           ))}
         </div>
@@ -328,24 +329,24 @@ const shards = [
       <!-- Pricing -->
       <section id="pricing" aria-labelledby="pricing-title">
         <div class="section-head">
-          <span class="badge"><span set:html={bolt} /> Pricing</span>
+          <span class="badge"><span set:html={bolt} /> <span data-i18n="badge.pricing">Pricing</span></span>
           <h2 class="section-title" id="pricing-title">
-            A plan for how<br />you use <span class="strong">Mica</span>
+            <span data-i18n="price.title1">A plan for how</span><br /><span data-i18n="price.gray2">you use</span> <span class="strong">Mica</span>
           </h2>
         </div>
 
         <div class="pricing-grid">
           <article class="price-card">
             <div class="price-head">
-              <span class="price-name">Free</span>
-              <span class="price-tag">FOR OCCASIONAL USE</span>
+              <span class="price-name" data-i18n="price.freeName">Free</span>
+              <span class="price-tag" data-i18n="price.freeTag">FOR OCCASIONAL USE</span>
             </div>
-            <p class="price-amount"><strong>$0</strong><span>/ month</span></p>
-            <p class="price-desc">Try chat, images, and voice on smaller tasks.</p>
-            <a class="price-btn free" href="#top">Start free <span set:html={arrowUR} /></a>
-            <p class="price-list-label">What's included</p>
+            <p class="price-amount"><strong>$0</strong><span data-i18n="price.perMonth">/ month</span></p>
+            <p class="price-desc" data-i18n="price.freeDesc">Try chat, images, and voice on smaller tasks.</p>
+            <a class="price-btn free" href="#top"><span data-i18n="price.freeBtn">Start free</span> <span set:html={arrowUR} /></a>
+            <p class="price-list-label" data-i18n="price.freeLabel">What's included</p>
             <ul class="price-list">
-              {freeFeatures.map((f) => <li><span set:html={check} /> {f}</li>)}
+              {freeFeatures.map((f, i) => <li><span set:html={check} /> <span data-i18n={`price.free.${i}`}>{f}</span></li>)}
             </ul>
           </article>
 
@@ -353,18 +354,18 @@ const shards = [
             <span class="plus-strip" aria-hidden="true"></span>
             <div class="price-head">
               <span class="price-name">Plus</span>
-              <span class="price-tag">FOR REGULAR USE</span>
+              <span class="price-tag" data-i18n="price.plusTag">FOR REGULAR USE</span>
             </div>
-            <p class="price-amount"><strong>$20</strong><span>/ month</span></p>
-            <p class="price-desc">More room for longer sessions and creative projects.</p>
-            <a class="price-btn plus-btn" href="#top">Choose Plus <span set:html={arrowUR} /></a>
-            <p class="price-list-label">Everything in Free, plus</p>
+            <p class="price-amount"><strong>$20</strong><span data-i18n="price.perMonth">/ month</span></p>
+            <p class="price-desc" data-i18n="price.plusDesc">More room for longer sessions and creative projects.</p>
+            <a class="price-btn plus-btn" href="#top"><span data-i18n="price.plusBtn">Choose Plus</span> <span set:html={arrowUR} /></a>
+            <p class="price-list-label" data-i18n="price.plusLabel">Everything in Free, plus</p>
             <ul class="price-list">
-              {plusFeatures.map((f) => <li><span set:html={check} /> {f}</li>)}
+              {plusFeatures.map((f, i) => <li><span set:html={check} /> <span data-i18n={`price.plus.${i}`}>{f}</span></li>)}
             </ul>
           </article>
         </div>
-        <p class="pricing-note">Illustrative plan details. Final terms may change.</p>
+        <p class="pricing-note" data-i18n="price.note">Illustrative plan details. Final terms may change.</p>
       </section>
 
       <!-- FAQ -->
@@ -372,7 +373,7 @@ const shards = [
         <div class="section-head">
           <span class="badge"><span set:html={bolt} /> FAQ</span>
           <h2 class="section-title" id="faq-title">
-            Common<br /><span class="strong">Questions</span>
+            <span data-i18n="faq.title1">Common</span><br /><span class="strong" data-i18n="faq.title2">Questions</span>
           </h2>
         </div>
 
@@ -386,11 +387,11 @@ const shards = [
                 aria-controls={`faq-panel-${i}`}
                 id={`faq-button-${i}`}
               >
-                {item.q}
+                <span data-i18n={`faq.q.${i}`}>{item.q}</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div
-                class="faq-a"
+                class="faq-a" data-i18n={`faq.a.${i}`}
                 id={`faq-panel-${i}`}
                 role="region"
                 aria-labelledby={`faq-button-${i}`}
@@ -409,9 +410,9 @@ const shards = [
         <div class="halftone" aria-hidden="true"></div>
         <div class="cta-card">
           <span class="cta-logo"><span set:html={bolt} /></span>
-          <h2>Bring an idea to <span class="strong">Mica</span></h2>
-          <p>Ask a question, describe an image, or talk it through.</p>
-          <a class="btn-try cta-btn" href="#top">Try Mica <span class="btn-arrow"><span set:html={arrowUR} /></span></a>
+          <h2><span data-i18n="cta.title">Bring an idea to</span> <span class="strong">Mica</span></h2>
+          <p data-i18n="cta.sub">Ask a question, describe an image, or talk it through.</p>
+          <a class="btn-try cta-btn" href="#top"><span data-i18n="common.try">Try Mica</span> <span class="btn-arrow"><span set:html={arrowUR} /></span></a>
         </div>
       </div>
     </main>
@@ -421,36 +422,220 @@ const shards = [
         <div class="footer-grid">
           <div class="footer-brand">
             <a class="logo" href="#top" aria-label="Mica home"><span set:html={bolt} />mica.ai</a>
-            <p>An AI for chat, image generation, and voice conversations.</p>
+            <p data-i18n="footer.desc">An AI for chat, image generation, and voice conversations.</p>
           </div>
           <nav class="footer-col" aria-label="Product">
-            <h4>Product</h4>
+            <h4 data-i18n="footer.product">Product</h4>
             <a href="#features">Chat</a>
-            <a href="#features">Image generation</a>
-            <a href="#features">Voice</a>
-            <a href="#pricing">Pricing</a>
+            <a href="#features" data-i18n="footer.imageGen">Image generation</a>
+            <a href="#features" data-i18n="footer.voice">Voice</a>
+            <a href="#pricing"><span data-i18n="nav.pricing">Pricing</span></a>
           </nav>
           <nav class="footer-col" aria-label="Explore">
-            <h4>Explore</h4>
-            <a href="#how">How it works</a>
-            <a href="#community">Community</a>
+            <h4 data-i18n="footer.explore">Explore</h4>
+            <a href="#how" data-i18n="footer.how">How it works</a>
+            <a href="#community" data-i18n="footer.community">Community</a>
             <a href="#faq">FAQ</a>
           </nav>
           <nav class="footer-col" aria-label="Legal">
-            <h4>Legal</h4>
-            <a href="#top">Privacy</a>
-            <a href="#top">Terms</a>
+            <h4 data-i18n="footer.legal">Legal</h4>
+            <a href="#top" data-i18n="footer.privacy">Privacy</a>
+            <a href="#top" data-i18n="footer.terms">Terms</a>
           </nav>
         </div>
         <div class="footer-bottom">
           <span>&copy; Mica</span>
+          <a class="footer-tag" href="https://rylao.com/" target="_blank" rel="noopener">Conçu par Stéphane Favide</a>
           <span class="footer-credits">Photos: London looks (CC BY 2.0), Dennis Wong (CC BY 2.0)</span>
-          <span>English</span>
+          <button type="button" class="footer-lang" id="footer-lang" data-i18n="footer.lang" aria-label="Switch language / Changer de langue">English</button>
         </div>
       </div>
     </footer>
 
     <script is:inline>
+      const FR = {
+        "meta.title": "Mica - Qu'avez-vous en tête ? Créez-le avec Mica.",
+        "nav.features": "Fonctionnalités",
+        "nav.how": "Comment ça marche",
+        "nav.community": "Communauté",
+        "nav.pricing": "Tarifs",
+        "nav.login": "Connexion",
+        "common.try": "Essayer Mica",
+        "common.tryPrompt": "Essayer ce prompt",
+        "hero.new": "Nouveau",
+        "hero.badge": "Votre IA multimodale",
+        "hero.title1": "Qu'avez-vous en tête ?",
+        "hero.title2": "Créez-le avec Mica.",
+        "hero.sub": "Discutez d'une idée, transformez-la en image ou parlez-en à voix haute. Commencez où vous voulez et voyez où cela vous mène.",
+        "hero.placeholder": "Demandez n'importe quoi à Mica...",
+        "hero.inputLabel": "Demander quelque chose à Mica",
+        "hero.formAria": "Demander à Mica",
+        "hero.add": "Ajouter",
+        "hero.attach": "Joindre un fichier",
+        "hero.chatMode": "Mode discussion",
+        "hero.imageMode": "Mode image",
+        "hero.voiceMode": "Mode voix",
+        "hero.upload": "Importer",
+        "hero.chip1": "Rédiger un e-mail",
+        "hero.chip2": "Créer un tableau d'inspiration",
+        "hero.chip3": "Simuler un entretien",
+        "hero.alt": "Tulipes rouges sur fond de ciel bleu avec des nuages",
+        "badge.capabilities": "Fonctionnalités",
+        "badge.how": "Comment ça marche",
+        "badge.community": "Communauté",
+        "badge.pricing": "Tarifs",
+        "cap.title1": "Trois façons de travailler",
+        "cap.with": "avec",
+        "cap.chat.title": "Discuter et écrire",
+        "cap.chat.desc": "Transformez une pensée confuse en réponse claire, un premier brouillon ou un plan concret.",
+        "cap.gen.title": "Générer des images",
+        "cap.gen.desc": "Décrivez une scène ou un style, puis ajustez les couleurs, la composition ou les détails.",
+        "cap.talk.title": "En parler à voix haute",
+        "cap.talk.desc": "Réfléchissez à voix haute, entraînez-vous à une conversation ou répétez ce que vous voulez dire.",
+        "cap.voice": "Session vocale",
+        "mini.tag": "Aide-moi à planifier un week-end à Lisbonne",
+        "mini.title": "Un week-end lent à Lisbonne",
+        "mini.bar": "Demander à Mica",
+        "how.title1": "Une idée, de la première",
+        "how.gray2": "pensée au",
+        "how.strong": "pitch final",
+        "how.chatLabel": "Discussion",
+        "how.step1.desc": "Un pop-up de plantes de quartier avec des plantes faciles d'entretien et des pots faits main.",
+        "how.step2.title": "Un visuel pour l'invitation",
+        "how.step2.desc": "Une palette terracotta et une devanture pleine de verdure.",
+        "how.voiceLabel": "Voix",
+        "how.step3.title": "Répéter le pitch",
+        "how.step3.desc": "« Passez dimanche pour des plantes, des pots et quelques conseils pour les garder en vie. »",
+        "how.tab1": "Commencer par une question",
+        "how.tab2": "Lui donner une apparence",
+        "how.tab3": "Le dire à voix haute",
+        "how.alt": "Une tulipe rouge vue d'en bas sur un ciel bleu, avec un champ de tulipes à l'horizon",
+        "com.title1": "Des idées pour votre",
+        "com.gray2": "premier",
+        "prompt.type.0": "Discussion",
+        "prompt.type.1": "Image",
+        "prompt.type.2": "Voix",
+        "prompt.type.3": "Discussion",
+        "prompt.type.4": "Image",
+        "prompt.type.5": "Voix",
+        "prompt.title.0": "Polir un e-mail",
+        "prompt.title.1": "Explorer un style visuel",
+        "prompt.title.2": "Simuler un entretien",
+        "prompt.title.3": "Créer un plan d'étude",
+        "prompt.title.4": "Illustrer une scène",
+        "prompt.title.5": "Pratiquer une langue",
+        "prompt.quote.0": "« Resserrez ce brouillon, gardez un ton chaleureux et tenez-le en trois phrases courtes. »",
+        "prompt.quote.1": "« Mettez en scène un studio lumineux en illustration aquarelle, doux et minimal. »",
+        "prompt.quote.2": "« Posez-moi une question à la fois et poussez-moi un peu plus fort. »",
+        "prompt.quote.3": "« Découpez ce sujet en cinq sessions courtes, avec un quiz à la fin. »",
+        "prompt.quote.4": "« Montrez une gare futuriste sous la pluie, à l'encre et à l'aquarelle. »",
+        "prompt.quote.5": "« Aidez-moi à commander un café en français. Corrigez-moi en douceur au fur et à mesure. »",
+        "price.title1": "Un plan adapté à",
+        "price.gray2": "votre usage de",
+        "price.freeName": "Gratuit",
+        "price.freeTag": "USAGE OCCASIONNEL",
+        "price.perMonth": "/ mois",
+        "price.freeDesc": "Essayez le chat, les images et la voix pour de petites tâches.",
+        "price.freeBtn": "Commencer gratuitement",
+        "price.freeLabel": "Ce qui est inclus",
+        "price.free.0": "Chat pour écrire et réfléchir ensemble",
+        "price.free.1": "Quota de génération d'images de base",
+        "price.free.2": "Quota de conversation vocale de base",
+        "price.free.3": "Fichiers joints pour des résumés rapides",
+        "price.free.4": "Historique des conversations",
+        "price.free.5": "Prompts de départ pour chaque mode",
+        "price.free.6": "Changer de mode dans une conversation",
+        "price.plusTag": "USAGE RÉGULIER",
+        "price.plusDesc": "Plus de place pour des sessions longues et des projets créatifs.",
+        "price.plusBtn": "Choisir Plus",
+        "price.plusLabel": "Tout le plan Gratuit, plus",
+        "price.plus.0": "Limites de messages chat plus élevées",
+        "price.plus.1": "Plus de générations d'images",
+        "price.plus.2": "Conversations vocales plus longues",
+        "price.plus.3": "Conversations plus longues avec plus de contexte",
+        "price.plus.4": "Fichiers importés plus volumineux",
+        "price.plus.5": "Comparer et résumer plusieurs fichiers",
+        "price.plus.6": "Exports d'images en haute résolution",
+        "price.note": "Détails de plans indicatifs. Les conditions finales peuvent changer.",
+        "faq.title1": "Questions",
+        "faq.title2": "fréquentes",
+        "faq.q.0": "Que puis-je faire avec Mica ?",
+        "faq.a.0": "Utilisez le chat pour écrire et réfléchir, générez des images à partir de descriptions ou utilisez la voix pour avancer sur une idée. Vous pouvez changer de mode au fil de la conversation.",
+        "faq.q.1": "À quel point dois-je faire confiance aux réponses de Mica ?",
+        "faq.a.1": "Considérez Mica comme un partenaire de réflexion rapide, pas comme une autorité finale. Vérifiez les faits, les chiffres et les décisions importants avant d'agir.",
+        "faq.q.2": "Puis-je retoucher une image après l'avoir générée ?",
+        "faq.a.2": "Oui. Décrivez le changement souhaité : couleurs, composition, style ou détails. Mica révisera l'image en gardant le reste de la scène intact.",
+        "faq.q.3": "Puis-je passer du chat aux images et à la voix ?",
+        "faq.a.3": "Oui. Changez de mode dans la même conversation sans recommencer, pour passer d'une note brute à un visuel, puis à une répétition orale.",
+        "faq.q.4": "Que dois-je éviter de partager avec Mica ?",
+        "faq.a.4": "Évitez de coller des mots de passe, des données personnelles privées, des documents confidentiels ou tout élément que vous ne voulez pas confier à un service tiers.",
+        "cta.title": "Une idée à apporter à",
+        "cta.sub": "Posez une question, décrivez une image ou parlez-en à voix haute.",
+        "footer.desc": "Une IA pour discuter, générer des images et converser à voix haute.",
+        "footer.product": "Produit",
+        "footer.imageGen": "Génération d'images",
+        "footer.voice": "Voix",
+        "footer.pricing": "Tarifs",
+        "footer.how": "Comment ça marche",
+        "footer.community": "Communauté",
+        "footer.legal": "Légal",
+        "footer.privacy": "Confidentialité",
+        "footer.terms": "Conditions",
+        "footer.lang": "Français"
+      };
+
+      const origTitle = document.title;
+      const origText = new Map();
+      document.querySelectorAll("[data-i18n]").forEach((el) => origText.set(el, el.textContent));
+      const origAttrs = new Map();
+      document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+        const m = {};
+        el.getAttribute("data-i18n-attr").split(",").forEach((pair) => {
+          const parts = pair.split(":");
+          m[parts[0]] = el.getAttribute(parts[0]);
+        });
+        origAttrs.set(el, m);
+      });
+
+      function setLang(lang) {
+        const dict = lang === "fr" ? FR : null;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem("mica-lang", lang); } catch (e) {}
+        document.title = dict && dict["meta.title"] ? dict["meta.title"] : origTitle;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          const v = dict ? dict[k] : null;
+          if (v != null) el.textContent = v;
+          else if (origText.has(el)) el.textContent = origText.get(el);
+        });
+        document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+          const m = origAttrs.get(el) || {};
+          el.getAttribute("data-i18n-attr").split(",").forEach((pair) => {
+            const parts = pair.split(":");
+            const v = dict ? dict[parts[1]] : null;
+            el.setAttribute(parts[0], v != null ? v : m[parts[0]]);
+          });
+        });
+        document.querySelectorAll("[data-set-lang]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+        });
+      }
+
+      let savedLang = null;
+      try { savedLang = localStorage.getItem("mica-lang"); } catch (e) {}
+      const initialLang = savedLang || ((navigator.language || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+      setLang(initialLang);
+
+      document.querySelectorAll("[data-set-lang]").forEach((b) => {
+        b.addEventListener("click", () => setLang(b.getAttribute("data-set-lang")));
+      });
+      const footerLangBtn = document.getElementById("footer-lang");
+      if (footerLangBtn) {
+        footerLangBtn.addEventListener("click", () => {
+          setLang(document.documentElement.lang === "fr" ? "en" : "fr");
+        });
+      }
+
       // FAQ accordion: one panel open at a time
       document.querySelectorAll(".faq-q").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -488,7 +673,8 @@ const shards = [
       });
       document.querySelectorAll(".hero-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
-          input.value = chip.getAttribute("data-prompt") + ": ";
+          const lbl = chip.querySelector("[data-i18n]");
+          input.value = (lbl ? lbl.textContent.trim() : chip.getAttribute("data-prompt")) + ": ";
           input.focus();
         });
       });
