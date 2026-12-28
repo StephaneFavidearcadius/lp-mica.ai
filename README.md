@@ -64,3 +64,10 @@ La generation d'images IA etait indisponible (solde OpenCode vide), donc photos 
   - Le renommage direct du dossier `lp-Astro` etait bloque par des handles ouverts (VS Code, shells et bridges MCP du harness OpenCode avec cwd sur l'ancien dossier, serveur `astro dev` de l'utilisateur arretes pour liberer le verrou) : copie puis bascule de session utilisees a la place. L'ancien dossier peut encore contenir des fichiers ou des buffers non enregistres VS Code : ne le supprimer qu'apres verification.
   - Le serveur `astro dev` qui tournait depuis `lp-Astro` a ete arrete pendant l'operation : relancer depuis `lp-mica.ai`.
   - La cle de traduction du lien "Pricing" du footer partage celle de la nav (`nav.pricing` = Tarifs dans les deux cas).
+
+### 28-12-2026 - Tag footer deplace a l'extreme droite
+
+- Objectif : tag "Conçu par Stéphane Favide" a l'extreme droite du footer bottom (ancienne place de la langue), langue deplacee sans suppression, reste du footer inchange.
+- Realise : ordre du footer-bottom = copyright, credits photos, bouton de langue, tag en dernier (donc colle au bord droit grace a space-between). Aucun autre element ni regle CSS modifie.
+- Fichiers : `src/pages/index.astro` (ordre des elements du footer-bottom uniquement).
+- Validations : `npm run build` OK ; iframe 1200 px : tous les elements sur une ligne, bord droit du tag = bord droit de la rangee ; iframe 390 px : tag aligne a droite, langue sur la meme ligne juste avant le tag, aucun debordement horizontal ; capture mobile : rangee repliee proprement sur deux lignes, tag en bas a droite.
