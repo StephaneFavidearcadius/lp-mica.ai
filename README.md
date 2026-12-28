@@ -71,3 +71,10 @@ La generation d'images IA etait indisponible (solde OpenCode vide), donc photos 
 - Realise : ordre du footer-bottom = copyright, credits photos, bouton de langue, tag en dernier (donc colle au bord droit grace a space-between). Aucun autre element ni regle CSS modifie.
 - Fichiers : `src/pages/index.astro` (ordre des elements du footer-bottom uniquement).
 - Validations : `npm run build` OK ; iframe 1200 px : tous les elements sur une ligne, bord droit du tag = bord droit de la rangee ; iframe 390 px : tag aligne a droite, langue sur la meme ligne juste avant le tag, aucun debordement horizontal ; capture mobile : rangee repliee proprement sur deux lignes, tag en bas a droite.
+
+### 28-12-2026 - Corrections FR : espacement header et titre mobile
+
+- Objectif : en FR, l'espacement entre le lien FAQ et le selecteur FR/EN etait quasi nul en desktop ; sur mobile, le titre hero affichait un "?" orphelin sur sa propre ligne.
+- Realise : `column-gap` de 32 px sur la grille du header (20 px a 1280 px et moins) pour garantir un ecart minimal logo/nav et nav/actions ; `text-wrap: balance` sur le H1 hero et les titres de section ; espace insecable avant les "?" dans les textes FR (remplacement applique dans `setLang`) ; H1 mobile reduit a 36 px.
+- Fichiers : `src/styles/global.css`, `src/pages/index.astro` (script i18n uniquement).
+- Validations : `npm run build` OK ; iframe 1440 px en FR : ecart FAQ vers selecteur = 32 px, logo vers nav = 32 px ; iframe 390 px en FR : titre hero sur deux lignes equilibrees (dernier segment 205 px, plus de "?" orphelin), chips du hero 45 px au-dessus du bas de la banniere (aucun clipping), aucun debordement horizontal ; header mobile mesure a 360 px : bouton Essayer dans le conteneur, aucun debordement ; console sans erreur.

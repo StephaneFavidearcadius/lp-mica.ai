@@ -604,7 +604,8 @@ const shards = [
         document.title = dict && dict["meta.title"] ? dict["meta.title"] : origTitle;
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const k = el.getAttribute("data-i18n");
-          const v = dict ? dict[k] : null;
+          const raw = dict ? dict[k] : null;
+          const v = raw != null ? raw.replace(/ \?/g, "\u00A0?") : null;
           if (v != null) el.textContent = v;
           else if (origText.has(el)) el.textContent = origText.get(el);
         });
