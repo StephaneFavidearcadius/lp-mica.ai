@@ -85,3 +85,25 @@ La generation d'images IA etait indisponible (solde OpenCode vide), donc photos 
 - Realise : `npm install astro@latest` (package.json en ^7.5.3, package-lock regenere ; Node >=22.23.4 requis par Astro 7, environnement en Node 24). Dependances auditees : 189 packages, plus que 5 vulnerabilites (3 moderate, 2 high) contre 9 avant.
 - Fichiers : `package.json`, `package-lock.json`, `README.md` (aucun changement de code source necessaire).
 - Validations : `npm run build` OK sous Astro 7.5.3 ; apercu relance (HTTP 200) ; page rechargee dans le navigateur integre : FR persiste, tag footer present vers rylao.com, aucune erreur console.
+
+### 28-12-2026 - Correction du deploiement Cloudflare Workers Builds
+
+- Objectif : corriger l'echec du pipeline Workers Builds (`Missing entry-point to Worker script or to assets directory` au `wrangler deploy`).
+- Cause : le depot n'avait aucun `wrangler.jsonc` ; en CI, l'auto-configuration Wrangler ajoutait l'adapter `@astrojs/cloudflare` dans l'environnement ephemere et echouait ensuite faute de config commitee pointant sur les assets.
+- Realise : site 100 % prerendu, donc configuration manuelle "Assets statiques" du guide Astro officiel : `wrangler.jsonc` cree (name `lp-mica-ai`, repris du nom detecte par le dashboard, compatibility_date 2026-12-28, assets.directory `./dist`, aucun `main` car aucun code Worker), `wrangler@4.177.0` ajoute en devDependency (version epinglee, utilisee aussi par le `npx wrangler deploy` du dashboard), `.wrangler/` ajoute au `.gitignore`. Pas d'adapter `@astrojs/cloudflare` : inutile pour un site statique.
+- Fichiers : `wrangler.jsonc`, `package.json`, `package-lock.json`, `.gitignore`, `README.md`.
+- Validations : `npm run build` OK ; `npx wrangler deploy --dry-run` OK (9 fichiers lus depuis dist, packaging valide, plus d'erreur d'entry-point). Aucun deploiement reel effectue en local : le deploiement se fera au prochain build du dashboard apres commit et push.
+- Prochaine etape : commiter et pousser, puis relancer le build dans Workers Builds (settings inchanges : build `npm run build`, deploy `npx wrangler deploy`).
+- Points de vigilance :
+  - Avec `wrangler.jsonc` present, `wrangler deploy` utilise cette config statique directement et ne doit plus lancer l'auto-setup SSR (`astro add cloudflare`) qui avait pollue le build precedent.
+  - Une migration vers `cf migrate` est possible plus tard, uniquement avec approbation explicite (le pipeline actuel reste sur Wrangler).
+
+### 28-12-2026 - Deploiement Cloudflare reel du worker lp-mica-ai
+
+- Objectif : deployer le site maintenant que l'acces Cloudflare est disponible (`cf auth login` effectue plus tot, puis `wrangler login` OAuth effectue pour ce deploiement).
+- Realise : build Astro frais, `wrangler deploy` du worker `lp-mica-ai` en assets statiques (9 fichiers dans dist, 6 nouveaux ou modifies televerses dans cette version).
+- URL publique : https://lp-mica-ai.favidestephanearcadius.workers.dev (Version ID 8ab24b55-0d06-4b03-9ce2-a3713455ca8a).
+- Validations : reponse HTTP 200 sur l'URL publique (47 Ko) ; contenu servi contenant le tag footer et le lien rylao.com ; site ouvert dans le navigateur integre pour verification visuelle par l'utilisateur.
+- Points de vigilance :
+  - Wrangler a active par defaut `workers_dev` et les Preview URLs (publiques) : ajouter `"preview_urls": false` dans wrangler.jsonc si des URLs de preview publiques ne sont pas souhaitees.
+  - Le deploiement local ne remplace pas le commit/push : commiter `wrangler.jsonc`, package.json/lock et .gitignore pour que Workers Builds (branche GitHub) redeploie la meme configuration au prochain push.
